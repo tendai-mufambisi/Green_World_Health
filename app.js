@@ -73,4 +73,31 @@ if(pEl){
     s.addEventListener('input',r);r();
   }
 }
+
+const mb=document.getElementById('menuBtn'),nl=document.getElementById('navLinks');
+if(mb&&nl){mb.addEventListener('click',()=>{const o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o)});nl.addEventListener('click',e=>{if(e.target.tagName==='A'){nl.classList.remove('open');mb.setAttribute('aria-expanded','false')}})}
+
+const hs=document.getElementById('homeSearch'),hr=document.getElementById('homeResults'),qk=document.getElementById('quick');
+if(hs){
+  const SYN={ulcer:["Stomach & Ulcer Comfort","Heartburn & Acidity"],ulcers:["Stomach & Ulcer Comfort","Heartburn & Acidity"],acid:["Heartburn & Acidity","Stomach & Ulcer Comfort"],men:["Male Care","Couples' Fertility Support"],man:["Male Care"],male:["Male Care"],prostate:["Male Care"],women:["Women's Fertility Support","Breast & Uterine Wellness","Menstrual Comfort"],female:["Women's Fertility Support","Breast & Uterine Wellness","Menstrual Comfort"],fertility:["Women's Fertility Support","Couples' Fertility Support","Male Care"],pregnant:["Women's Fertility Support"],fibroid:["Breast & Uterine Wellness"],period:["Menstrual Comfort"],bones:["Joints & Bones","Backache Support"],bone:["Joints & Bones"],joint:["Joints & Bones"],arthritis:["Joints & Bones"],eye:["Eye Care"],eyes:["Eye Care"],sugar:["Blood Sugar Support"],diabetes:["Blood Sugar Support"],bp:["Heart & Blood Pressure Support"],pressure:["Heart & Blood Pressure Support"],weight:["Slimming Care"],slim:["Slimming Care"],sleep:["Better Sleep"],kids:["Children's Care"],children:["Children's Care"],immune:["Immune Care"],detox:["Detox Care","Gut Cleanse"]};
+  const QUICK=["Men's health","Women's health","Ulcers","Detox","Bones","Eyes","Fertiliser"];
+  qk.innerHTML=QUICK.map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join('');
+  qk.addEventListener('click',e=>{if(e.target.dataset.q){hs.value=e.target.dataset.q;run()}});
+  const fert=`<a class="res" target="_blank" rel="noopener" href="${wa("Hi Tariro, I'd like to know more about Nutriplant Organic Plus fertiliser.")}"><span><b>Nutriplant Organic Plus</b><small>Organic fertiliser · ask for price</small></span><span class="go">Ask →</span></a>`;
+  function run(){
+    const q=hs.value.trim().toLowerCase();
+    if(!q){hr.innerHTML='';return}
+    const words=q.replace(/'s/g,'').split(/\s+/);
+    const names=new Set();words.forEach(w=>(SYN[w]||[]).forEach(n=>names.add(n)));
+    const pk=(names.size?[...names].map(n=>K.find(k=>k[0]===n)).filter(Boolean):K.filter(k=>k[0].toLowerCase().includes(q)||k[1].toLowerCase().includes(q))).slice(0,6);
+    const pr=Object.entries(P).filter(([n])=>n.toLowerCase().includes(q)).slice(0,6);
+    const fz=/fert|plant|farm|crop|garden|soil/.test(q);
+    let out='';
+    if(pk.length)out+='<p class="res-h">Packages</p><div class="res-list">'+pk.map(([n,c,it])=>{const t=it.reduce((s,i)=>s+(P[i]||0),0);return `<a class="res" target="_blank" rel="noopener" href="${wa(`Hi Tariro, I'm interested in the ${n} package ($${t}). Can you advise me?`)}"><span><b>${n}</b><small>${it.length} products · $${t}</small></span><span class="go">Order →</span></a>`}).join('')+'</div>';
+    if(pr.length)out+='<p class="res-h">Products</p><div class="res-list">'+pr.map(([n,p])=>`<a class="res" target="_blank" rel="noopener" href="${wa(`Hi Tariro, I'd like to order ${n} ($${p}).`)}"><span><b>${n}</b><small>$${p}</small></span><span class="go">Order →</span></a>`).join('')+'</div>';
+    if(fz)out+='<p class="res-h">Agriculture</p><div class="res-list">'+fert+'</div>';
+    hr.innerHTML=out||`<p class="empty">Nothing found for "${hs.value.replace(/[<>&"]/g,'')}". <a href="${wa('Hi Tariro, I\'m looking for something for: '+hs.value)}" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Ask Tariro on WhatsApp →</a></p>`;
+  }
+  hs.addEventListener('input',run);
+}
 }
