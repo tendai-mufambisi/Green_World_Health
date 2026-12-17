@@ -116,3 +116,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .more{display:flex;justify-content:center;margin-top:30px}
 .nav-links a.on{color:var(--ink);font-weight:600}
 .badge{display:inline-block;font-size:.75rem;font-weight:600;color:var(--green);background:var(--leaf);padding:5px 12px;border-radius:999px;margin-bottom:6px}
+
+.office{background:var(--green);color:#f1f7ef;padding:44px 0}
+.office h2{color:#fff}
+.office p{color:#d9ead9;font-size:1.05rem}
+.office-in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.office-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn-light{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.35)}

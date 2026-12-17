@@ -18,7 +18,7 @@ const K = [
  ["Breast & Uterine Wellness","Men & Women",["Breast Care Tea","Ganoderma","A-Power","Chitosan","Uterus Cleansing Pill","Ginseng RHs"]],
  ["Menstrual Comfort","Men & Women",["SoyPower","Aloe Vera Caps","Calcium","Spirulina","Breast Care Tea"]],
  ["Slimming Care","Body",["Slimming Caps","Pro-Slim Tea","Chitosan","Int-Cleansing Tea","Spirulina","Meal Cellulose","Kuding Plus Tea","Lipid Care Tea"]],
- ["Stomach Comfort","Digestion",["Chitosan","Meal Cellulose","Propolis Caps","Spirulina"]],
+ ["Stomach & Ulcer Comfort","Digestion",["Chitosan","Meal Cellulose","Propolis Caps","Spirulina"]],
  ["Heartburn & Acidity","Digestion",["Aloe Vera Caps","Meal Cellulose","Chitosan","Zinc","Kuding Plus Tea","Int-Cleansing Tea"]],
  ["Gut Cleanse","Digestion",["Parashield","Spirulina","Multi-Vitamin","Propolis Caps","Kuding Plus Tea","Int-Cleansing Tea"]],
  ["Gallbladder Support","Digestion",["Ganoderma","Calcium","Livergen","Soybean Lecithin"]],
@@ -47,8 +47,8 @@ const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
 
 
-const FEAT_PK=["Immune Care","Heart & Blood Pressure Support","Blood Sugar Support","Detox Care","Joints & Bones","Male Care"];
-const CORE=["A-Power","Ginseng RHs","Spirulina","Ganoderma","Cordyceps","Propolis Caps","Livergen","Cardio Power"];
+const FEAT_PK=["Male Care","Women's Fertility Support","Breast & Uterine Wellness","Detox Care","Heartburn & Acidity","Stomach & Ulcer Comfort","Joints & Bones","Eye Care"];
+const CORE=["VigPower","Prostacare","SoyPower","Chitosan","Aloe Vera Caps","Meal Cellulose","Joint Health Care","I-Power"];
 const pkCard=([n,c,items])=>{const tot=items.reduce((s,i)=>s+(P[i]||0),0);
   return `<article class="pkg"><span class="cat">${c}</span><h3>${n}</h3><ul>${items.map(i=>`<li><span>${i}</span><span>$${P[i]}</span></li>`).join('')}</ul>
   <div class="foot"><div class="total">$${tot}<small>full package</small></div><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`Hi Tariro, I'm interested in the ${n} package ($${tot}). Can you advise me?`)}">Order</a></div></article>`};
@@ -56,7 +56,7 @@ const prCard=([n,p])=>`<div class="prod"><div class="ico">${leaf}</div><h4>${n}<
 
 const gEl=document.getElementById('pkgGrid'),fEl=document.getElementById('filters');
 if(gEl){
-  if(gEl.dataset.mode==='featured'){gEl.innerHTML=K.filter(k=>FEAT_PK.includes(k[0])).map(pkCard).join('')}
+  if(gEl.dataset.mode==='featured'){gEl.innerHTML=FEAT_PK.map(n=>K.find(k=>k[0]===n)).filter(Boolean).map(pkCard).join('')}
   else{
     const cats=["All",...new Set(K.map(k=>k[1]))];let cur="All";
     const r=()=>{fEl.innerHTML=cats.map(c=>`<button class="chip ${c===cur?'on':''}" data-c="${c}">${c}</button>`).join('');
