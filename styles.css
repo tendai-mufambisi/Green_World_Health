@@ -166,3 +166,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .prod .ph{overflow:hidden}
 .prod-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 @media(max-width:600px){.prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prod{padding:12px}.prod .ph{height:130px;margin:-12px -12px 4px}.prod h4{font-size:.9rem}}
+.prod .ph{display:flex;align-items:center;justify-content:center}
+.prod .ph img{height:126px;width:100%;max-height:none}
+@media(max-width:600px){.prod .ph img{height:106px}}
+.pk-thumbs img{height:120px}
+.ph-empty{background:var(--leaf)!important;color:var(--green)}.ph-empty svg{width:34px;height:34px;opacity:.7}

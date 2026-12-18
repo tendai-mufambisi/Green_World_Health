@@ -56,7 +56,7 @@ const pkCard=([n,c,items])=>{const tot=items.reduce((s,i)=>s+(P[i]||0),0);
   const media=PIMG[n]?`<div class="pk-media"><img src="${PIMG[n]}" alt="Green World ${n} package products" loading="lazy" width="782" height="369"></div>`:thumbs.length?`<div class="pk-media pk-thumbs">${thumbs.map(i=>`<img src="${IMG[i]}" alt="Green World ${i}" loading="lazy">`).join('')}</div>`:'';
   return `<article class="pkg">${media}<span class="cat">${c}</span><h3>${n}</h3><ul>${items.map(i=>`<li><span>${i}</span><span>$${P[i]}</span></li>`).join('')}</ul>
   <div class="foot"><div class="total">$${tot}<small>full package</small></div><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`Hi Tariro, I'm interested in the ${n} package ($${tot}). Can you advise me?`)}">Order</a></div></article>`};
-const prCard=([n,p])=>`<div class="prod">${IMG[n]?`<div class="ph"><img src="${IMG[n]}" alt="Green World ${n}" loading="lazy"></div>`:`<div class="ico">${leaf}</div>`}<h4>${n}</h4><div class="row"><span class="price">$${p}</span><a target="_blank" rel="noopener" href="${wa(`Hi Tariro, I'd like to order ${n} ($${p}).`)}">Order →</a></div></div>`;
+const prCard=([n,p])=>`<div class="prod">${IMG[n]?`<div class="ph"><img src="${IMG[n]}" alt="Green World ${n}" loading="lazy"></div>`:`<div class="ph ph-empty">${leaf}</div>`}<h4>${n}</h4><div class="row"><span class="price">$${p}</span><a target="_blank" rel="noopener" href="${wa(`Hi Tariro, I'd like to order ${n} ($${p}).`)}">Order →</a></div></div>`;
 
 const gEl=document.getElementById('pkgGrid'),fEl=document.getElementById('filters');
 if(gEl){
