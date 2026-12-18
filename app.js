@@ -104,4 +104,28 @@ if(hs){
   }
   hs.addEventListener('input',run);
 }
+
+const deck=document.getElementById('deck');
+if(deck){
+  const D=[["Male Care","Men's health"],["Women's Fertility Support","Women's health"],["Detox Care","Detox"],["Heartburn & Acidity","Acidity"],["Stomach & Ulcer Comfort","Ulcers"],["Eye Care","Eyes"]];
+  const cards=D.map(([n,tag])=>{const k=K.find(x=>x[0]===n);if(!k)return null;const it=k[2],t=it.reduce((s,i)=>s+(P[i]||0),0);
+    const el=document.createElement('article');el.className='dcard';el.setAttribute('aria-roledescription','slide');
+    el.innerHTML=`<div class="dp"><img src="${PIMG[n]}" alt="Green World ${n} products" draggable="false"></div><div class="db"><span class="dt">${tag}</span><h3>${n}</h3><ul>${it.slice(0,3).map(i=>`<li><span>${i}</span><span>$${P[i]}</span></li>`).join('')}</ul><div class="df"><div><b>$${t}</b><small>${it.length} products · full package</small></div><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`Hi Tariro, I'm interested in the ${n} package ($${t}). Can you advise me?`)}">Ask Tariro</a></div></div>`;
+    deck.appendChild(el);return el}).filter(Boolean);
+  const dots=document.getElementById('deckDots');let order=cards.map((_,i)=>i),busy=false;
+  dots.innerHTML=cards.map((_,i)=>`<button aria-label="Show package ${i+1}"></button>`).join('');
+  const paint=()=>{order.forEach((ci,p)=>{cards[ci].dataset.pos=p;cards[ci].setAttribute('aria-hidden',p?'true':'false');cards[ci].querySelectorAll('a').forEach(x=>x.tabIndex=p?-1:0)});[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===order[0]))};
+  const next=()=>{if(busy)return;busy=true;const f=cards[order[0]];f.classList.add('out');order.push(order.shift());order.forEach((ci,p)=>{if(cards[ci]!==f)cards[ci].dataset.pos=p});[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===order[0]));setTimeout(()=>{f.classList.add('tuck');f.classList.remove('out');paint();setTimeout(()=>{f.classList.remove('tuck');busy=false},600)},450)};
+  const prev=()=>{if(busy)return;busy=true;const f=cards[order[order.length-1]];f.classList.add('in');setTimeout(()=>{order.unshift(order.pop());paint();f.classList.remove('in');setTimeout(()=>busy=false,550)},450)};
+  const go=i=>{const steps=(order.indexOf(i)+order.length)%order.length;if(!steps)return;order=order.slice(steps).concat(order.slice(0,steps));paint()};
+  paint();
+  document.getElementById('deckNext').onclick=()=>{next();reset()};document.getElementById('deckPrev').onclick=()=>{prev();reset()};
+  dots.onclick=e=>{const i=[...dots.children].indexOf(e.target);if(i>=0){go(i);reset()}};
+  let sx=null;deck.addEventListener('pointerdown',e=>{sx=e.clientX});deck.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){dx<0?next():prev();reset()}});
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let tm=null,paused=false;
+  const reset=()=>{clearInterval(tm);if(!still)tm=setInterval(()=>{if(!paused&&!document.hidden)next()},4000)};
+  deck.addEventListener('mouseenter',()=>paused=true);deck.addEventListener('mouseleave',()=>paused=false);
+  deck.addEventListener('focusin',()=>paused=true);deck.addEventListener('focusout',()=>paused=false);
+  reset();
+}
 }
