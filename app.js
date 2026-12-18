@@ -118,10 +118,16 @@ if(deck){
   const next=()=>{if(busy)return;busy=true;const f=cards[order[0]];f.classList.add('out');order.push(order.shift());order.forEach((ci,p)=>{if(cards[ci]!==f)cards[ci].dataset.pos=p});[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===order[0]));setTimeout(()=>{f.classList.add('tuck');f.classList.remove('out');paint();setTimeout(()=>{f.classList.remove('tuck');busy=false},600)},450)};
   const prev=()=>{if(busy)return;busy=true;const f=cards[order[order.length-1]];f.classList.add('in');setTimeout(()=>{order.unshift(order.pop());paint();f.classList.remove('in');setTimeout(()=>busy=false,550)},450)};
   const go=i=>{const steps=(order.indexOf(i)+order.length)%order.length;if(!steps)return;order=order.slice(steps).concat(order.slice(0,steps));paint()};
+  const toFront=ci=>{if(busy||order[0]===ci)return;busy=true;const f=cards[order[0]];f.classList.add('out');
+    order=[ci].concat(order.filter(x=>x!==ci&&x!==order[0]),[order[0]]);
+    order.forEach((c,p)=>{if(cards[c]!==f)cards[c].dataset.pos=p});[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===order[0]));
+    setTimeout(()=>{f.classList.add('tuck');f.classList.remove('out');paint();setTimeout(()=>{f.classList.remove('tuck');busy=false},600)},450)};
+  let moved=false;
+  deck.addEventListener('click',e=>{if(moved){moved=false;return}const c=e.target.closest('.dcard');if(!c||c.dataset.pos==='0')return;e.preventDefault();toFront(cards.indexOf(c));reset()});
   paint();
   document.getElementById('deckNext').onclick=()=>{next();reset()};document.getElementById('deckPrev').onclick=()=>{prev();reset()};
-  dots.onclick=e=>{const i=[...dots.children].indexOf(e.target);if(i>=0){go(i);reset()}};
-  let sx=null;deck.addEventListener('pointerdown',e=>{sx=e.clientX});deck.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){dx<0?next():prev();reset()}});
+  dots.onclick=e=>{const i=[...dots.children].indexOf(e.target);if(i>=0){toFront(i);reset()}};
+  let sx=null;deck.addEventListener('pointerdown',e=>{sx=e.clientX});deck.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){moved=true;dx<0?next():prev();reset()}});
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let tm=null,paused=false;
   const reset=()=>{clearInterval(tm);if(!still)tm=setInterval(()=>{if(!paused&&!document.hidden)next()},4000)};
   deck.addEventListener('mouseenter',()=>paused=true);deck.addEventListener('mouseleave',()=>paused=false);
