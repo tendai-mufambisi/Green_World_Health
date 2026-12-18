@@ -306,3 +306,14 @@ html,body{overflow-x:clip}
 @media(max-width:420px){.stage{grid-template-columns:minmax(0,110px) minmax(0,1fr)}.spot-card .sb{padding:14px}.spot-card .sf{flex-direction:column;align-items:stretch}.spot-card .btn{justify-content:center}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .spot-card{background:var(--surface)}:root:not([data-theme="light"]) .spot-card h3,:root:not([data-theme="light"]) .spot-card .sf b{color:#fff}}
 @media(max-width:860px){.hs{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-width:1.5px}.hs::after{inset:-5px}}
+
+/* body + stack */
+.stage{grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:26px}
+.stage .deck-wrap{padding:30px 54px 0 0}
+.stage .deck{height:520px}
+.dcard .dp.th{gap:6px}
+.dcard .dp.th img{width:auto;max-width:24%}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:8px}.stage .deck-wrap{padding:22px 26px 0 0}.stage .deck{height:440px}.stage .dcard .dp{height:140px}.stage .dcard .db{padding:14px 14px 16px}.stage .dcard h3{font-size:1.1rem}.stage .dcard li{font-size:.8rem;padding:6px 9px}.stage .dcard .df{flex-direction:column;align-items:stretch;gap:8px}.stage .dcard .df .btn{justify-content:center}
+ .stage .dcard[data-pos="1"]{transform:translate(12px,-10px) rotate(3deg) scale(.97)}.stage .dcard[data-pos="2"]{transform:translate(22px,-18px) rotate(6deg) scale(.94)}.stage .dcard[data-pos="3"],.stage .dcard[data-pos="4"],.stage .dcard[data-pos="5"],.stage .dcard[data-pos="6"],.stage .dcard[data-pos="7"]{transform:translate(22px,-18px) rotate(6deg) scale(.92)}}
+.dcard[data-pos="6"],.dcard[data-pos="7"]{transform:translate(58px,-30px) rotate(8deg) scale(.92);z-index:1;opacity:0}
+.dcard .btn{white-space:nowrap;flex:none}.dcard .df>div{min-width:0}

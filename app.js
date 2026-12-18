@@ -107,14 +107,14 @@ if(hs){
 
 const deck=document.getElementById('deck');
 if(deck){
-  const D=[["Male Care","Men's health"],["Women's Fertility Support","Women's health"],["Detox Care","Detox"],["Heartburn & Acidity","Acidity"],["Stomach & Ulcer Comfort","Ulcers"],["Eye Care","Eyes"]];
+  const D=[["Eye Care","Eyes"],["Lungs & Breathing","Lungs"],["Heart & Blood Pressure Support","Heart"],["Stomach & Ulcer Comfort","Stomach & ulcers"],["Detox Care","Detox"],["Male Care","Men's health"],["Women's Fertility Support","Women's health"],["Joints & Bones","Joints & bones"]];
   const cards=D.map(([n,tag])=>{const k=K.find(x=>x[0]===n);if(!k)return null;const it=k[2],t=it.reduce((s,i)=>s+(P[i]||0),0);
     const el=document.createElement('article');el.className='dcard';el.setAttribute('aria-roledescription','slide');
-    el.innerHTML=`<div class="dp"><img src="${PIMG[n]}" alt="Green World ${n} products" draggable="false"></div><div class="db"><span class="dt">${tag}</span><h3>${n}</h3><ul>${it.slice(0,3).map(i=>`<li><span>${i}</span><span>$${P[i]}</span></li>`).join('')}</ul><div class="df"><div><b>$${t}</b><small>${it.length} products · full package</small></div><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`Hi Tariro, I'm interested in the ${n} package ($${t}). Can you advise me?`)}">Ask Tariro</a></div></div>`;
+    const th=it.filter(x=>IMG[x]).slice(0,4);el.innerHTML=`<div class="dp${PIMG[n]?'':' th'}">${PIMG[n]?`<img src="${PIMG[n]}" alt="Green World ${n} products" draggable="false">`:th.map(x=>`<img src="${IMG[x]}" alt="Green World ${x}" draggable="false">`).join('')}</div><div class="db"><span class="dt">${tag}</span><h3>${n}</h3><ul>${it.slice(0,3).map(i=>`<li><span>${i}</span><span>$${P[i]}</span></li>`).join('')}</ul><div class="df"><div><b>$${t}</b><small>${it.length} products · full package</small></div><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`Hi Tariro, I'm interested in the ${n} package ($${t}). Can you advise me?`)}">Ask Tariro</a></div></div>`;
     deck.appendChild(el);return el}).filter(Boolean);
   const dots=document.getElementById('deckDots');let order=cards.map((_,i)=>i),busy=false;
   dots.innerHTML=cards.map((_,i)=>`<button aria-label="Show package ${i+1}"></button>`).join('');
-  const paint=()=>{order.forEach((ci,p)=>{cards[ci].dataset.pos=p;cards[ci].setAttribute('aria-hidden',p?'true':'false');cards[ci].querySelectorAll('a').forEach(x=>x.tabIndex=p?-1:0)});[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===order[0]))};
+  const paint=()=>{order.forEach((ci,p)=>{cards[ci].dataset.pos=p;cards[ci].setAttribute('aria-hidden',p?'true':'false');cards[ci].querySelectorAll('a').forEach(x=>x.tabIndex=p?-1:0)});[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===order[0]));window.onDeckChange&&window.onDeckChange(order[0])};
   const next=()=>{if(busy)return;busy=true;const f=cards[order[0]];f.classList.add('out');order.push(order.shift());order.forEach((ci,p)=>{if(cards[ci]!==f)cards[ci].dataset.pos=p});[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===order[0]));setTimeout(()=>{f.classList.add('tuck');f.classList.remove('out');paint();setTimeout(()=>{f.classList.remove('tuck');busy=false},600)},450)};
   const prev=()=>{if(busy)return;busy=true;const f=cards[order[order.length-1]];f.classList.add('in');setTimeout(()=>{order.unshift(order.pop());paint();f.classList.remove('in');setTimeout(()=>busy=false,550)},450)};
   const go=i=>{const steps=(order.indexOf(i)+order.length)%order.length;if(!steps)return;order=order.slice(steps).concat(order.slice(0,steps));paint()};
@@ -124,6 +124,8 @@ if(deck){
     setTimeout(()=>{f.classList.add('tuck');f.classList.remove('out');paint();setTimeout(()=>{f.classList.remove('tuck');busy=false},600)},450)};
   let moved=false;
   deck.addEventListener('click',e=>{if(moved){moved=false;return}const c=e.target.closest('.dcard');if(!c||c.dataset.pos==='0')return;e.preventDefault();toFront(cards.indexOf(c));reset()});
+  order=order.slice(5).concat(order.slice(0,5));
+  window.GWdeck={toFront:i=>{toFront(i);reset()}};
   paint();
   document.getElementById('deckNext').onclick=()=>{next();reset()};document.getElementById('deckPrev').onclick=()=>{prev();reset()};
   dots.onclick=e=>{const i=[...dots.children].indexOf(e.target);if(i>=0){toFront(i);reset()}};
@@ -143,23 +145,14 @@ if('IntersectionObserver' in window){
   tag();new MutationObserver(tag).observe(document.querySelector('main'),{childList:true,subtree:true});
 }
 
-const spotsEl=document.getElementById('spots'),card=document.getElementById('spotCard');
-if(spotsEl&&card){
-  const S=[["Eyes","Eye Care",50,8.3,"r"],["Lungs","Lungs & Breathing",42,25,"l"],["Heart","Heart & Blood Pressure Support",58,27,"r"],["Stomach & ulcers","Stomach & Ulcer Comfort",50,36,"l"],["Detox","Detox Care",50,44.5,"r"],["Men's health","Male Care",43,52.5,"l"],["Women's health","Women's Fertility Support",57,52.5,"r"],["Joints & bones","Joints & Bones",35,78,"l"]];
-  spotsEl.innerHTML=S.map(([l,,x,y,s],i)=>`<button class="hs ${s}" style="left:${x}%;top:${y}%" data-i="${i}" aria-label="${l}"><span>${l}</span></button>`).join('');
-  const btns=[...spotsEl.children];let cur=-1,auto=null;
-  const show=i=>{if(i===cur)return;cur=i;const [l,n]=S[i];const k=K.find(x=>x[0]===n);if(!k)return;const it=k[2],t=it.reduce((s,x)=>s+(P[x]||0),0);
-    btns.forEach((b,j)=>b.classList.toggle('on',j===i));
-    const th=it.filter(x=>IMG[x]).slice(0,4);
-    const media=PIMG[n]?`<div class="sp"><img src="${PIMG[n]}" alt="Green World ${n} products"></div>`:`<div class="sp th">${th.map(x=>`<img src="${IMG[x]}" alt="Green World ${x}">`).join('')}</div>`;
-    const html=`${media}<div class="sb"><span class="st">${l}</span><h3>${n}</h3><ul>${it.slice(0,3).map(x=>`<li><span>${x}</span><b>$${P[x]}</b></li>`).join('')}</ul><div class="sf"><div><b>$${t}</b><small>${it.length} products · full package</small></div><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`Hi Tariro, I'm interested in the ${n} package ($${t}). Can you advise me?`)}">Ask Tariro</a></div></div>`;
-    if(!card.innerHTML){card.innerHTML=html;return}
-    card.classList.add('swap');setTimeout(()=>{card.innerHTML=html;card.classList.add('swap');requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove('swap')))},300)};
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start=()=>{clearInterval(auto);if(!still)auto=setInterval(()=>{if(!document.hidden)show((cur+1)%S.length)},3800)};
-  spotsEl.addEventListener('click',e=>{const b=e.target.closest('.hs');if(!b)return;show(+b.dataset.i);clearInterval(auto);setTimeout(start,12000)});
-  spotsEl.addEventListener('mouseover',e=>{const b=e.target.closest('.hs');if(b&&matchMedia('(hover:hover)').matches){show(+b.dataset.i);clearInterval(auto)}});
-  spotsEl.addEventListener('mouseleave',()=>start());
-  show(5);start();
+const spotsEl=document.getElementById('spots');
+if(spotsEl){
+  const S=[["Eyes",50,8.3,"r"],["Lungs",42,25,"l"],["Heart",58,27,"r"],["Stomach & ulcers",50,36,"l"],["Detox",50,44.5,"r"],["Men's health",43,52.5,"l"],["Women's health",57,52.5,"r"],["Joints & bones",35,78,"l"]];
+  spotsEl.innerHTML=S.map(([l,x,y,s],i)=>`<button class="hs ${s}" style="left:${x}%;top:${y}%" data-i="${i}" aria-label="Show ${l} package"><span>${l}</span></button>`).join('');
+  const btns=[...spotsEl.children];
+  window.onDeckChange=i=>btns.forEach((b,j)=>b.classList.toggle('on',j===i));
+  if(window.GWdeck){const f=document.querySelector('.dcard[data-pos="0"]');}
+  spotsEl.addEventListener('click',e=>{const b=e.target.closest('.hs');if(b&&window.GWdeck)window.GWdeck.toFront(+b.dataset.i)});
+  const f0=[...document.querySelectorAll('.dcard')].findIndex(c=>c.dataset.pos==='0');if(f0>=0)window.onDeckChange(f0);
 }
 }
