@@ -142,4 +142,24 @@ if('IntersectionObserver' in window){
   const tag=()=>document.querySelectorAll('main section:not(.hero) h2, .tile, .step, .pkg, .prod, .info, .farm-photo, .avatar, .disclaimer').forEach((el,i)=>{if(!el.classList.contains('rv')){el.classList.add('rv');el.style.transitionDelay=((i%4)*70)+'ms';io.observe(el)}});
   tag();new MutationObserver(tag).observe(document.querySelector('main'),{childList:true,subtree:true});
 }
+
+const spotsEl=document.getElementById('spots'),card=document.getElementById('spotCard');
+if(spotsEl&&card){
+  const S=[["Eyes","Eye Care",50,8.3,"r"],["Lungs","Lungs & Breathing",42,25,"l"],["Heart","Heart & Blood Pressure Support",58,27,"r"],["Stomach & ulcers","Stomach & Ulcer Comfort",50,36,"l"],["Detox","Detox Care",50,44.5,"r"],["Men's health","Male Care",43,52.5,"l"],["Women's health","Women's Fertility Support",57,52.5,"r"],["Joints & bones","Joints & Bones",35,78,"l"]];
+  spotsEl.innerHTML=S.map(([l,,x,y,s],i)=>`<button class="hs ${s}" style="left:${x}%;top:${y}%" data-i="${i}" aria-label="${l}"><span>${l}</span></button>`).join('');
+  const btns=[...spotsEl.children];let cur=-1,auto=null;
+  const show=i=>{if(i===cur)return;cur=i;const [l,n]=S[i];const k=K.find(x=>x[0]===n);if(!k)return;const it=k[2],t=it.reduce((s,x)=>s+(P[x]||0),0);
+    btns.forEach((b,j)=>b.classList.toggle('on',j===i));
+    const th=it.filter(x=>IMG[x]).slice(0,4);
+    const media=PIMG[n]?`<div class="sp"><img src="${PIMG[n]}" alt="Green World ${n} products"></div>`:`<div class="sp th">${th.map(x=>`<img src="${IMG[x]}" alt="Green World ${x}">`).join('')}</div>`;
+    const html=`${media}<div class="sb"><span class="st">${l}</span><h3>${n}</h3><ul>${it.slice(0,3).map(x=>`<li><span>${x}</span><b>$${P[x]}</b></li>`).join('')}</ul><div class="sf"><div><b>$${t}</b><small>${it.length} products · full package</small></div><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`Hi Tariro, I'm interested in the ${n} package ($${t}). Can you advise me?`)}">Ask Tariro</a></div></div>`;
+    if(!card.innerHTML){card.innerHTML=html;return}
+    card.classList.add('swap');setTimeout(()=>{card.innerHTML=html;card.classList.add('swap');requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove('swap')))},300)};
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start=()=>{clearInterval(auto);if(!still)auto=setInterval(()=>{if(!document.hidden)show((cur+1)%S.length)},3800)};
+  spotsEl.addEventListener('click',e=>{const b=e.target.closest('.hs');if(!b)return;show(+b.dataset.i);clearInterval(auto);setTimeout(start,12000)});
+  spotsEl.addEventListener('mouseover',e=>{const b=e.target.closest('.hs');if(b&&matchMedia('(hover:hover)').matches){show(+b.dataset.i);clearInterval(auto)}});
+  spotsEl.addEventListener('mouseleave',()=>start());
+  show(5);start();
+}
 }

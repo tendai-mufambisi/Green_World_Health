@@ -20,7 +20,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", "name": "Success Addicts – Green World Health Harare", "alternateName": "Green World Health Harare", "description": "Authorised Green World distributor in Harare selling natural health supplements, herbal teas, wellness packages and Nutriplant organic fertiliser.", "url": "https://successaddict.digitsdigital.co.zw/", "telephone": "+263771474600", "email": "tariromurerwatilpa@gmail.com", "founder": {"@type": "Person", "name": "Tariro Murerwa"}, "priceRange": "$5–$59", "currenciesAccepted": "USD", "address": {"@type": "PostalAddress", "streetAddress": "Silundika House, 5th Floor, Room 503, Cnr First Street & George Silundika Avenue", "addressLocality": "Harare", "addressCountry": "ZW"}, "areaServed": {"@type": "Country", "name": "Zimbabwe"}, "sameAs": []}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 <header>
@@ -37,8 +37,8 @@
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Authorised Green World Distributor · Harare</span>
-      <h1>Natural supplements for <em>everyday wellness</em>.</h1>
-      <p class="lead">Herbal teas, capsules and wellness packages from Green World, sold by Tariro Murerwa in Harare. Visit the office in town or order on WhatsApp.</p>
+      <h1>Natural support, <em>from head to toe</em>.</h1>
+      <p class="lead">Tap where you need support to see the Green World package for it. Then order on WhatsApp or come and buy at Tariro's office in Harare CBD.</p>
       <div class="cta">
         <a class="btn btn-wa" data-wa="Hi Tariro, I'd like advice on which package is right for me." href="#">Chat on WhatsApp</a>
         <a class="btn btn-ghost" href="/packages">See packages</a>
@@ -49,13 +49,24 @@
         <div><b>New</b>office in Harare CBD</div>
       </div>
     </div>
-    <div class="deck-wrap">
-      <div class="deck" id="deck" aria-roledescription="carousel" aria-label="Featured packages"></div>
-      <div class="deck-ctrl">
-        <button class="deck-btn" id="deckPrev" aria-label="Previous package">‹</button>
-        <div class="deck-dots" id="deckDots"></div>
-        <button class="deck-btn" id="deckNext" aria-label="Next package">›</button>
+    <div class="stage">
+      <div class="figure" id="figure">
+        <svg viewBox="0 0 200 460" aria-hidden="true">
+          <defs>
+            <linearGradient id="bodyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".26"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a" stop-opacity="0"/><stop offset=".5" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></linearGradient>
+            <clipPath id="bodyclip"><circle cx="100" cy="42" r="26"/><path d="M88 66h24l3 18q36 4 43 24l18 92q4 14-4 18l-12 4-14-82-4 90 4 70-6 140h-22l-10-140-8-50-8 50-10 140H60l-6-140 4-70-4-90-14 82-12-4q-8-4-4-18l18-92q7-20 43-24Z"/></clipPath>
+          </defs>
+          <g fill="url(#bodyg)" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6">
+            <circle cx="100" cy="42" r="26"/>
+            <path d="M88 66h24l3 18q36 4 43 24l18 92q4 14-4 18l-12 4-14-82-4 90 4 70-6 140h-22l-10-140-8-50-8 50-10 140H60l-6-140 4-70-4-90-14 82-12-4q-8-4-4-18l18-92q7-20 43-24Z"/>
+          </g>
+          <g clip-path="url(#bodyclip)"><rect class="scanbar" x="0" y="-60" width="200" height="60" fill="url(#scan)"/></g>
+          <g stroke="#ffffff" stroke-opacity=".18" fill="none" stroke-width="1.2"><path d="M100 90v150"/><path d="M76 112q24 14 48 0"/><path d="M80 150q20 8 40 0"/></g>
+        </svg>
+        <div id="spots"></div>
       </div>
+      <article class="spot-card" id="spotCard" aria-live="polite"></article>
     </div>
   </div>
   </div>
@@ -177,6 +188,6 @@
 </main>
 <footer><div class="wrap"><span>© 2026 Tariro Murerwa · Authorised Green World Distributor, Harare</span><span>Website by Digits Digital</span></div></footer>
 <a class="fab" data-wa="Hi Tariro, I found you on your website." href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg></a>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
