@@ -317,3 +317,10 @@ html,body{overflow-x:clip}
  .stage .dcard[data-pos="1"]{transform:translate(12px,-10px) rotate(3deg) scale(.97)}.stage .dcard[data-pos="2"]{transform:translate(22px,-18px) rotate(6deg) scale(.94)}.stage .dcard[data-pos="3"],.stage .dcard[data-pos="4"],.stage .dcard[data-pos="5"],.stage .dcard[data-pos="6"],.stage .dcard[data-pos="7"]{transform:translate(22px,-18px) rotate(6deg) scale(.92)}}
 .dcard[data-pos="6"],.dcard[data-pos="7"]{transform:translate(58px,-30px) rotate(8deg) scale(.92);z-index:1;opacity:0}
 .dcard .btn{white-space:nowrap;flex:none}.dcard .df>div{min-width:0}
+footer .wrap.credit-w,footer .credit{display:block}
+.credit{text-align:center;font-size:.85rem;letter-spacing:.02em;margin-top:18px;width:100%}
+.credit p{margin:0;color:rgba(255,255,255,.55)}
+.credit p a{font-weight:700;color:#f97316;text-decoration:none}
+.credit p a:hover{color:#fb923c}
+.credit .dd{display:inline-block;margin-top:8px;color:rgba(255,255,255,.45);text-decoration:none}
+.credit .dd:hover{color:#fff}
