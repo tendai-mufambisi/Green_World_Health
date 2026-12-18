@@ -150,3 +150,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .res b{display:block;font-weight:600}
 .res small{color:var(--muted);font-size:.82rem}
 .res .go{color:var(--green);font-weight:600;font-size:.85rem;white-space:nowrap}
+
+.pkg{overflow:hidden}
+.pk-media{margin:-22px -22px 16px;background:#fff;border-bottom:1px solid var(--line);aspect-ratio:782/369;overflow:hidden}
+.pk-media img{width:100%;height:100%;object-fit:cover;display:block}
+.pk-thumbs{display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:14px 12px 10px}
+.pk-thumbs img{height:100%;width:auto;max-width:24%;object-fit:contain}
+.prod .ph{height:150px;margin:-16px -16px 4px;background:#fff;border-bottom:1px solid var(--line);display:grid;place-items:center;padding:12px;border-radius:16px 16px 0 0}
+.prod .ph img{max-height:100%;max-width:100%;object-fit:contain}
+.hero-card .poster{display:block;width:calc(100% + 60px);margin:-30px -30px 20px;border-radius:28px 28px 0 0;background:#fff}
+.farm-photo{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,60,30,.5);background:#fff;max-width:420px;justify-self:center}
+.farm-photo img{display:block;width:100%}
+.pk-media img{object-fit:contain;background:#fff}
+.prod .ph img{width:100%;height:100%;object-fit:contain}
+.prod .ph{overflow:hidden}
+.prod-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+@media(max-width:600px){.prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prod{padding:12px}.prod .ph{height:130px;margin:-12px -12px 4px}.prod h4{font-size:.9rem}}
