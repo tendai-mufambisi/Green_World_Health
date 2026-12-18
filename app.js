@@ -134,4 +134,12 @@ if(deck){
   deck.addEventListener('focusin',()=>paused=true);deck.addEventListener('focusout',()=>paused=false);
   reset();
 }
+
+document.querySelectorAll('.tile[data-q]').forEach(t=>t.addEventListener('click',e=>{const hs2=document.getElementById('homeSearch');if(!hs2)return;e.preventDefault();hs2.value=t.dataset.q.replace("'s",'');hs2.dispatchEvent(new Event('input'));document.querySelector('.finder').scrollIntoView({behavior:'smooth'})}));
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  const tag=()=>document.querySelectorAll('main section:not(.hero) h2, .tile, .step, .pkg, .prod, .info, .farm-photo, .avatar, .disclaimer').forEach((el,i)=>{if(!el.classList.contains('rv')){el.classList.add('rv');el.style.transitionDelay=((i%4)*70)+'ms';io.observe(el)}});
+  tag();new MutationObserver(tag).observe(document.querySelector('main'),{childList:true,subtree:true});
+}
 }
